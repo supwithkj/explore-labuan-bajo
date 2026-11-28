@@ -18,6 +18,11 @@ Put the photos in `images/` with these exact names (JPG). They show up automatic
 
 Tip: landscape photos, about 1600 px wide and under 400 KB each. Only use photos you own or have permission to use.
 
+## Photos on the site now
+`hero.jpg`, `komodo.jpg`, `padar.jpg`, `pink.jpg` and `gallery-1.jpg` to `gallery-6.jpg` are the owner's own photos.
+They were cropped from phone screenshots, so they are fairly small (about 900 px). Replace them with the original files for sharper photos, especially `hero.jpg`.
+Kelor, Manjarite, Kanawa, Manta Point and Taka Makassar still need a photo.
+
 ## Still to add or confirm
 - Business WhatsApp number: set `WA_NUMBER` in `index.html` (digits only, with country code, e.g. `6281234567890`)
 - Email and social media links

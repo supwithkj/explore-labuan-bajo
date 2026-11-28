@@ -94,17 +94,19 @@ nav.links a:hover { opacity: 1; }
 @media (max-width: 480px) { .top .btn { display: none; } .brand small { display: none; } }
 
 /* Hero */
-.hero { position: relative; color: var(--deep); background: linear-gradient(180deg, #BDE8FF 0%, #E3F5FF 50%, #F3E4C6 100%); overflow: hidden; }
-.sun { position: absolute; z-index: 1; right: max(6%, 24px); top: 48px; width: clamp(110px, 18vw, 220px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #FFE27A 0%, #FFC83D 60%, rgba(255,200,61,0) 72%); }
-@media (max-width: 600px) { .sun { top: -24px; right: -12px; width: 100px; } }
-.hero .wrap { position: relative; z-index: 2; padding-block: 72px 200px; display: grid; gap: 22px; max-width: 1120px; }
-.hero h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -.02em; max-width: 13ch; }
-.hero h1 em { font-style: normal; color: var(--ocean); background: linear-gradient(transparent 64%, rgba(255,200,61,.7) 64%); padding: 0 .08em; }
-.hero p.lead { font-size: 1.15rem; max-width: 52ch; color: #24506A; }
+.hero { position: relative; color: #fff; background: #0B3954; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; z-index: 0; }
+.hero-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(6,32,48,.62) 0%, rgba(6,32,48,.3) 50%, rgba(6,32,48,0) 100%), linear-gradient(180deg, rgba(6,32,48,.2) 0%, rgba(6,32,48,0) 35%); }
+@media (max-width: 700px) { .hero-shade { background: linear-gradient(180deg, rgba(6,32,48,.58) 0%, rgba(6,32,48,.38) 55%, rgba(6,32,48,.12) 100%); } }
+.hero .wrap { position: relative; z-index: 3; padding-block: 110px 220px; display: grid; gap: 22px; max-width: 1120px; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -.02em; max-width: 13ch; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+.hero .eyebrow { color: #FFE08A; }
+.hero h1 em { font-style: normal; color: var(--sun); }
+.hero p.lead { font-size: 1.15rem; max-width: 52ch; color: #EAF6FC; }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; color: #24506A; margin-top: 8px; }
-.hero .facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sun-deep); margin-right: 8px; vertical-align: middle; }
-.scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 230px; z-index: 1; }
+.hero .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; color: #EAF6FC; margin-top: 8px; }
+.hero .facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sun); margin-right: 8px; vertical-align: middle; }
+.scene { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 120px; z-index: 2; }
 .scene .w1 { animation: drift 9s ease-in-out infinite alternate; }
 .scene .w2 { animation: drift 12s ease-in-out infinite alternate-reverse; }
 @keyframes drift { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
@@ -260,7 +262,8 @@ footer .soon { opacity: .65; font-style: italic; }
 
 <main id="top">
   <section class="hero">
-    <span class="sun" aria-hidden="true"></span>
+    <img class="hero-bg" src="images/hero.jpg" alt="View over the bays of Padar Island at sunset" fetchpriority="high">
+    <span class="hero-shade" aria-hidden="true"></span>
     <div class="wrap">
       <p class="eyebrow" data-i18n="heroEyebrow">Labuan Bajo · Komodo National Park</p>
       <h1 data-i18n-html="heroTitle">Explore the islands of <em>Komodo</em></h1>
@@ -275,10 +278,7 @@ footer .soon { opacity: .65; font-style: italic; }
         <span data-i18n="fact3">English &amp; Bahasa Indonesia</span>
       </div>
     </div>
-    <svg class="scene" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 150 L120 120 L210 70 L300 110 L360 90 L470 150 Z" fill="#5CC0A8"/>
-      <path d="M820 150 L930 95 L1000 40 L1060 80 L1120 60 L1240 120 L1330 150 Z" fill="#3FAE96"/>
-      <path d="M980 150 L1050 105 L1100 125 L1180 150 Z" fill="#7CD4BE"/>
+    <svg class="scene" viewBox="0 140 1440 90" preserveAspectRatio="none" aria-hidden="true">
       <g class="w2"><path d="M-40 160 Q 140 140 320 160 T 680 160 T 1040 160 T 1480 160 V230 H-40 Z" fill="#38BDF8" opacity=".75"/></g>
       <g class="w1"><path d="M-40 185 Q 160 165 360 185 T 760 185 T 1160 185 T 1480 185 V230 H-40 Z" fill="var(--bg)"/></g>
     </svg>
@@ -559,6 +559,8 @@ const DESTS = [
 // Destinations: images/komodo.jpg, padar.jpg, pink.jpg, kelor.jpg, manjarite.jpg, kanawa.jpg, manta.jpg, taka.jpg
 // Gallery: images/gallery-1.jpg up to images/gallery-9.jpg
 const GALLERY_MAX = 9;
+const GALLERY_ALT = ["Two Timor deer on a pink sand beach", "Sunset over the sea and small islands", "Padar Island at dusk",
+  "View of the hills of Padar from the boat", "Hill and golden grass at sunset", "Small boat on the sea at sunset"];
 
 const TAG_ID = { Wildlife: "Satwa", Trekking: "Trekking", Sunrise: "Matahari terbit", Beach: "Pantai", Snorkelling: "Snorkeling", "Photo spot": "Spot foto" };
 
@@ -619,7 +621,7 @@ function renderGallery() {
   const g = $("#gallery");
   for (let i = 1; i <= GALLERY_MAX; i++) {
     const img = new Image();
-    img.alt = "Labuan Bajo"; img.loading = "lazy";
+    img.alt = GALLERY_ALT[i - 1] || "Labuan Bajo"; img.decoding = "async";
     img.onload = () => { $("#gallery-wrap").hidden = false; };
     img.onerror = () => img.remove();
     img.src = `images/gallery-${i}.jpg`;
