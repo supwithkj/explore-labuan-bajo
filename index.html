@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boat tours to Komodo National Park from Labuan Bajo, Flores: Padar, Pink Beach, Komodo Island and Manta Point. Book on WhatsApp.">
 <title>Explore Labuan Bajo</title>
-<meta name="theme-color" content="#062C43">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -24,46 +24,34 @@
 /* Layout: sticky header → illustrated ocean hero → tours (3 cards) → destinations grid → WhatsApp booking → footer.
    Colour story: deep sea → open ocean blue → shallow-reef turquoise → white sand. */
 :root {
-  --deep: #062C43;
+  --deep: #0B3954;
   --ocean: #0567A3;
-  --ocean-strong: #034B78;
+  --sky: #38BDF8;
   --reef: #14B8A6;
-  --reef-soft: #CCF5EF;
-  --sand: #FFFFFF;
+  --sun: #FFC83D;
+  --sun-deep: #F5A524;
+  --sun-soft: #FFF4CC;
+  --on-sun: #2E2200;
   --bg: #FFFFFF;
-  --bg-alt: #F0F8FB;
+  --bg-alt: #FFFAEB;
   --fg: #0B2535;
-  --muted: #4A6676;
-  --line: #D3E6EE;
+  --muted: #47657A;
+  --line: #DCEAF2;
   --card: #FFFFFF;
-  --chip: #E3F3F8;
-  --chip-fg: #034B78;
-  --on-reef: #04211E;
+  --chip: #E0F2FE;
+  --chip-fg: #075985;
   --wa: #128C4A;
   --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
   --font-body: "Work Sans", "Segoe UI", system-ui, sans-serif;
   --radius: 14px;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #04131D; --bg-alt: #071E2C; --fg: #E4F2F7; --muted: #9DB8C6; --line: #15394D;
-    --card: #0A2433; --chip: #0F3346; --chip-fg: #8FD3F5; --ocean: #4FB3EA; --ocean-strong: #8FD3F5;
-    --reef: #2DD4BF; --reef-soft: #0D3A37; --on-reef: #04211E; --wa: #25B864;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #04131D; --bg-alt: #071E2C; --fg: #E4F2F7; --muted: #9DB8C6; --line: #15394D;
-  --card: #0A2433; --chip: #0F3346; --chip-fg: #8FD3F5; --ocean: #4FB3EA; --ocean-strong: #8FD3F5;
-  --reef: #2DD4BF; --reef-soft: #0D3A37; --on-reef: #04211E; --wa: #25B864;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--deep); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: #FFFFFF; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
 p { margin: 0; }
 a { color: inherit; }
@@ -78,26 +66,26 @@ section[id] { scroll-margin-top: 72px; }
 .section-head p { color: var(--muted); }
 
 /* Prototype note */
-.proto { background: var(--reef-soft); color: var(--fg); font-size: .85rem; text-align: center; padding-block: 8px; }
+.proto { background: var(--sun-soft); color: var(--fg); font-size: .85rem; text-align: center; padding-block: 8px; }
 
 /* Header */
-header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--deep); color: #fff; }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #FFFFFF; color: var(--deep); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand svg { width: 38px; height: 38px; flex: none; }
 .brand b { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1; display: block; }
-.brand small { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: #8FE3D6; }
+.brand small { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ocean); }
 nav.links { display: flex; gap: 22px; font-size: .95rem; }
 nav.links a { text-decoration: none; opacity: .85; }
 nav.links a:hover { opacity: 1; }
 .right { display: flex; align-items: center; gap: 10px; }
-.lang { display: inline-flex; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 3px; }
-.lang button { background: none; border: 0; color: #fff; font: 600 .8rem var(--font-display); padding: 7px 12px; border-radius: 999px; cursor: pointer; min-height: 36px; }
-.lang button[aria-pressed="true"] { background: #fff; color: var(--deep); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button { background: none; border: 0; color: var(--deep); font: 600 .8rem var(--font-display); padding: 7px 12px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+.lang button[aria-pressed="true"] { background: var(--ocean); color: #fff; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 1rem var(--font-display); border-radius: 999px; padding: 12px 22px; text-decoration: none; border: 0; cursor: pointer; min-height: 46px; transition: transform .15s ease, filter .15s ease; }
 .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
-.btn-reef { background: var(--reef); color: var(--on-reef); }
-.btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+.btn-reef { background: var(--sun); color: var(--on-sun); }
+.btn-ghost { background: #FFFFFF; color: var(--ocean); border: 1px solid #BFE0F2; }
 .btn-wa { background: var(--wa); color: #fff; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .top .btn { padding: 9px 16px; min-height: 40px; font-size: .9rem; }
@@ -105,14 +93,16 @@ nav.links a:hover { opacity: 1; }
 @media (max-width: 480px) { .top .btn { display: none; } .brand small { display: none; } }
 
 /* Hero */
-.hero { position: relative; color: #fff; background: linear-gradient(180deg, #062C43 0%, #0567A3 55%, #14B8A6 100%); overflow: hidden; }
+.hero { position: relative; color: var(--deep); background: linear-gradient(180deg, #BDE8FF 0%, #E3F5FF 50%, #FFF4D1 100%); overflow: hidden; }
+.sun { position: absolute; z-index: 1; right: max(6%, 24px); top: 48px; width: clamp(110px, 18vw, 220px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #FFE27A 0%, #FFC83D 60%, rgba(255,200,61,0) 72%); }
+@media (max-width: 600px) { .sun { top: -24px; right: -12px; width: 100px; } }
 .hero .wrap { position: relative; z-index: 2; padding-block: 72px 200px; display: grid; gap: 22px; max-width: 1120px; }
 .hero h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -.02em; max-width: 13ch; }
-.hero h1 em { font-style: normal; color: #8FF0E0; }
-.hero p.lead { font-size: 1.15rem; max-width: 52ch; color: #DDF3FA; }
+.hero h1 em { font-style: normal; color: var(--ocean); background: linear-gradient(transparent 64%, rgba(255,200,61,.7) 64%); padding: 0 .08em; }
+.hero p.lead { font-size: 1.15rem; max-width: 52ch; color: #24506A; }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; color: #CBEFF7; margin-top: 8px; }
-.hero .facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #8FF0E0; margin-right: 8px; vertical-align: middle; }
+.hero .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .9rem; color: #24506A; margin-top: 8px; }
+.hero .facts span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sun-deep); margin-right: 8px; vertical-align: middle; }
 .scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 230px; z-index: 1; }
 .scene .w1 { animation: drift 9s ease-in-out infinite alternate; }
 .scene .w2 { animation: drift 12s ease-in-out infinite alternate-reverse; }
@@ -123,13 +113,13 @@ nav.links a:hover { opacity: 1; }
 .tours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 900px) { .tours { grid-template-columns: 1fr; } }
 .tour { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden; }
-.tour.featured { border-color: var(--reef); box-shadow: 0 10px 30px -12px rgba(5,103,163,.35); }
+.tour.featured { border: 2px solid var(--sun); box-shadow: 0 10px 30px -12px rgba(5,103,163,.35); }
 .tour-top { padding: 22px 22px 18px; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
 .tour-len { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; color: var(--ocean); line-height: 1; }
 .tour-len small { font-size: .95rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
 .tour h3 { font-size: 1.25rem; }
 .tour .sub { color: var(--muted); font-size: .92rem; }
-.badge { justify-self: start; font: 600 .72rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; background: var(--reef); color: var(--on-reef); padding: 4px 10px; border-radius: 999px; }
+.badge { justify-self: start; font: 600 .72rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; background: var(--sun); color: var(--on-sun); padding: 4px 10px; border-radius: 999px; }
 .days { padding: 18px 22px; display: grid; gap: 14px; flex: 1; }
 .day h4 { font: 600 .78rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--ocean); margin: 0 0 6px; }
 .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -175,9 +165,7 @@ label { font-weight: 600; font-size: .9rem; }
 input, select, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 46px; width: 100%; }
 textarea { min-height: 84px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--reef); outline-offset: 0; border-color: var(--reef); }
-.err { color: #C2410C; font-size: .82rem; min-height: 0; }
-:root[data-theme="dark"] .err { color: #FDBA74; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #FDBA74; } }
+.err { color: #B93809; font-size: .82rem; min-height: 0; }
 .preview { background: var(--bg-alt); border: 1px dashed var(--line); border-radius: 10px; padding: 14px; font-size: .9rem; white-space: pre-wrap; word-break: break-word; color: var(--fg); }
 .preview-label { font: 600 .75rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .book-side { display: grid; gap: 18px; }
@@ -186,11 +174,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--reef); outl
 .steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--chip); color: var(--chip-fg); font: 700 .95rem var(--font-display); display: grid; place-items: center; }
 
 /* Mobile menu */
-.menu-btn { display: none; place-items: center; width: 44px; height: 44px; background: none; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; cursor: pointer; }
+.menu-btn { display: none; place-items: center; width: 44px; height: 44px; background: none; color: var(--deep); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .menu-btn svg { width: 22px; height: 22px; }
-.mnav { background: var(--deep); border-top: 1px solid rgba(255,255,255,.12); }
+.mnav { background: #FFFFFF; border-top: 1px solid var(--line); }
 .mnav .wrap { display: grid; padding-block: 4px 14px; }
-.mnav a { color: #fff; text-decoration: none; padding: 13px 0; font: 600 1.05rem var(--font-display); border-bottom: 1px solid rgba(255,255,255,.08); }
+.mnav a { color: var(--deep); text-decoration: none; padding: 13px 0; font: 600 1.05rem var(--font-display); border-bottom: 1px solid var(--line); }
 .mnav a:last-child { border-bottom: 0; }
 @media (max-width: 860px) { .menu-btn { display: grid; } }
 @media (min-width: 861px) { .mnav { display: none !important; } }
@@ -229,13 +217,13 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--reef); outl
 .faq details p { padding-bottom: 16px; color: var(--muted); max-width: 68ch; }
 
 /* Footer */
-footer { background: var(--deep); color: #CFE6F0; }
+footer { background: var(--ocean); color: #EAF6FC; }
 footer .wrap { padding-block: 44px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
 @media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } }
-footer h4 { font: 600 .8rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: #8FE3D6; margin: 0 0 10px; }
+footer h4 { font: 600 .8rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: #FFE08A; margin: 0 0 10px; }
 footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .95rem; }
 footer .soon { opacity: .65; font-style: italic; }
-.copy { border-top: 1px solid rgba(255,255,255,.12); font-size: .82rem; padding-block: 16px; color: #9DB8C6; }
+.copy { border-top: 1px solid rgba(255,255,255,.2); font-size: .82rem; padding-block: 16px; color: #D2EAF6; }
 </style>
 <style>body{margin:0} img{max-width:100%} [hidden]{display:none!important} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
@@ -282,8 +270,9 @@ footer .soon { opacity: .65; font-style: italic; }
 
 <main id="top">
   <section class="hero">
+    <span class="sun" aria-hidden="true"></span>
     <div class="wrap">
-      <p class="eyebrow" style="color:#8FF0E0" data-i18n="heroEyebrow">Labuan Bajo · Komodo National Park</p>
+      <p class="eyebrow" data-i18n="heroEyebrow">Labuan Bajo · Komodo National Park</p>
       <h1 data-i18n-html="heroTitle">Explore the islands of <em>Komodo</em></h1>
       <p class="lead" data-i18n="heroLead">Day trips and overnight boat tours from Labuan Bajo to Padar, Pink Beach, Komodo Island and Manta Point. Small groups, local guides and easy booking on WhatsApp.</p>
       <div class="ctas">
@@ -297,10 +286,10 @@ footer .soon { opacity: .65; font-style: italic; }
       </div>
     </div>
     <svg class="scene" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 150 L120 120 L210 70 L300 110 L360 90 L470 150 Z" fill="#0B4F6C" opacity=".75"/>
-      <path d="M820 150 L930 95 L1000 40 L1060 80 L1120 60 L1240 120 L1330 150 Z" fill="#0B4F6C" opacity=".8"/>
-      <path d="M980 150 L1050 105 L1100 125 L1180 150 Z" fill="#127E78"/>
-      <g class="w2"><path d="M-40 160 Q 140 140 320 160 T 680 160 T 1040 160 T 1480 160 V230 H-40 Z" fill="#14B8A6" opacity=".55"/></g>
+      <path d="M0 150 L120 120 L210 70 L300 110 L360 90 L470 150 Z" fill="#5CC0A8"/>
+      <path d="M820 150 L930 95 L1000 40 L1060 80 L1120 60 L1240 120 L1330 150 Z" fill="#3FAE96"/>
+      <path d="M980 150 L1050 105 L1100 125 L1180 150 Z" fill="#7CD4BE"/>
+      <g class="w2"><path d="M-40 160 Q 140 140 320 160 T 680 160 T 1040 160 T 1480 160 V230 H-40 Z" fill="#38BDF8" opacity=".75"/></g>
       <g class="w1"><path d="M-40 185 Q 160 165 360 185 T 760 185 T 1160 185 T 1480 185 V230 H-40 Z" fill="var(--bg)"/></g>
     </svg>
   </section>
