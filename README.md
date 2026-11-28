@@ -5,7 +5,7 @@ Website for Explore Labuan Bajo: boat tours to Komodo National Park from Labuan 
 Live site (once GitHub Pages is on): https://supwithkj.github.io/explore-labuan-bajo/
 
 ## Files
-- `index.html`: the whole site (text, design, FAQ and the WhatsApp booking form)
+- `index.html`: the whole site (text, design and the WhatsApp booking form)
 - `images/`: photos, icons and the link-preview image
 
 ## Adding photos
@@ -22,7 +22,6 @@ Tip: landscape photos, about 1600 px wide and under 400 KB each. Only use photos
 - Business WhatsApp number: set `WA_NUMBER` in `index.html` (digits only, with country code, e.g. `6281234567890`)
 - Email and social media links
 - Final itineraries, prices and what each tour includes
-- FAQ answers are drafts: check pickup, park fees and the weather/cancellation answer
 - Claims to confirm: "We live here", "Small groups", English-speaking guides, sunrise at Padar on the one-day tour
 - Cancellation terms
 - Indonesian text: have a native speaker read it

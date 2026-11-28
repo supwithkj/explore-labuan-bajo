@@ -207,15 +207,6 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--reef); outl
 .travel h3 { font-size: 1.1rem; }
 .travel p { color: var(--muted); font-size: .95rem; }
 
-/* FAQ */
-.faq { display: grid; gap: 10px; max-width: 820px; }
-.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; padding: 14px 0; font: 600 1.05rem var(--font-display); }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; color: var(--ocean); }
-.faq details[open] summary::after { content: "\2212"; }
-.faq details p { padding-bottom: 16px; color: var(--muted); max-width: 68ch; }
-
 /* Footer */
 footer { background: var(--ocean); color: #EAF6FC; }
 footer .wrap { padding-block: 44px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
@@ -246,7 +237,6 @@ footer .soon { opacity: .65; font-style: italic; }
     <nav class="links" aria-label="Main">
       <a href="#tours" data-i18n="navTours">Tours</a>
       <a href="#destinations" data-i18n="navDest">Destinations</a>
-      <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="#book" data-i18n="navBook">Book</a>
     </nav>
     <div class="right">
@@ -262,7 +252,6 @@ footer .soon { opacity: .65; font-style: italic; }
     <div class="wrap">
       <a href="#tours" data-i18n="navTours">Tours</a>
       <a href="#destinations" data-i18n="navDest">Destinations</a>
-      <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="#book" data-i18n="navBook">Book</a>
     </div>
   </nav>
@@ -351,17 +340,7 @@ footer .soon { opacity: .65; font-style: italic; }
     </div>
   </section>
 
-  <section class="section" id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="faqEyebrow">Good to know</p>
-        <h2 data-i18n="faqTitle">Frequently asked questions</h2>
-      </div>
-      <div class="faq" id="faq-list"></div>
-    </div>
-  </section>
-
-  <section class="section alt" id="book">
+  <section class="section" id="book">
     <div class="wrap book">
       <div class="book-side">
         <div class="section-head" style="margin-bottom:0">
@@ -469,14 +448,12 @@ const T = {
     fNoNumber: "Demo: the business WhatsApp number has not been added yet, so WhatsApp will ask you to pick a contact.",
     errName: "Enter your name so we know who to reply to.", errDate: "Pick the date you want to travel.", errGuests: "Enter at least 1 guest.",
     footAbout: "Boat tours to Komodo National Park from Labuan Bajo, Flores, Indonesia.",
-    footContact: "Contact", footSocial: "Follow us", soon: "coming soon",
-    navFaq: "FAQ", galleryTitle: "Gallery",
+    footContact: "Contact", footSocial: "Follow us", soon: "coming soon", galleryTitle: "Gallery",
     travelEyebrow: "Getting here", travelTitle: "How to get to Labuan Bajo",
     travelLead: "Labuan Bajo is a harbour town on the west coast of Flores and the gateway to Komodo National Park.",
     tr1t: "Komodo Airport", tr1: "The airport is a few minutes by car from the harbour and the hotels in town.",
     tr2t: "From Bali", tr2: "Direct flights from Denpasar (DPS) leave every day and take a little over an hour.",
     tr3t: "From Jakarta", tr3: "Direct flights from Jakarta (CGK) take about two hours.",
-    faqEyebrow: "Good to know", faqTitle: "Frequently asked questions",
     day: "Day", price: "Price", onRequest: "On request", popular: "Our pick", choose: "Book this tour",
     photo: "Photo coming soon",
     msgHello: "Hello Explore Labuan Bajo, I would like to book a tour.",
@@ -508,14 +485,12 @@ const T = {
     fNoNumber: "Demo: nomor WhatsApp bisnis belum ditambahkan, jadi WhatsApp akan meminta Anda memilih kontak.",
     errName: "Isi nama Anda agar kami tahu siapa yang perlu dibalas.", errDate: "Pilih tanggal perjalanan Anda.", errGuests: "Isi minimal 1 tamu.",
     footAbout: "Tur kapal ke Taman Nasional Komodo dari Labuan Bajo, Flores, Indonesia.",
-    footContact: "Kontak", footSocial: "Ikuti kami", soon: "segera hadir",
-    navFaq: "FAQ", galleryTitle: "Galeri",
+    footContact: "Kontak", footSocial: "Ikuti kami", soon: "segera hadir", galleryTitle: "Galeri",
     travelEyebrow: "Cara ke sini", travelTitle: "Cara menuju Labuan Bajo",
     travelLead: "Labuan Bajo adalah kota pelabuhan di pantai barat Flores dan pintu masuk ke Taman Nasional Komodo.",
     tr1t: "Bandara Komodo", tr1: "Bandara hanya beberapa menit naik mobil dari pelabuhan dan hotel-hotel di kota.",
     tr2t: "Dari Bali", tr2: "Penerbangan langsung dari Denpasar (DPS) tersedia setiap hari dan memakan waktu sedikit lebih dari satu jam.",
     tr3t: "Dari Jakarta", tr3: "Penerbangan langsung dari Jakarta (CGK) memakan waktu sekitar dua jam.",
-    faqEyebrow: "Info penting", faqTitle: "Pertanyaan yang sering diajukan",
     day: "Hari", price: "Harga", onRequest: "Hubungi kami", popular: "Pilihan kami", choose: "Pesan tur ini",
     photo: "Foto segera hadir",
     msgHello: "Halo Explore Labuan Bajo, saya ingin memesan tur.",
@@ -579,28 +554,6 @@ const DESTS = [
     en: "A curved sandbar in the middle of the sea that appears at low tide. Clear water all around.",
     id: "Gosong pasir melengkung di tengah laut yang muncul saat air surut. Air jernih di sekelilingnya." }
 ];
-// Draft answers: the owner still has to confirm these.
-const FAQ = [
-  { q: { en: "When is the best time to visit Komodo?", id: "Kapan waktu terbaik mengunjungi Komodo?" },
-    a: { en: "You can visit all year. The dry season, roughly April to November, usually brings calm seas and clear skies. From December to March it rains more and the sea can be rougher, but the hills turn green and there are fewer visitors.",
-         id: "Anda bisa berkunjung sepanjang tahun. Musim kemarau, kira-kira April sampai November, biasanya membawa laut yang tenang dan langit cerah. Dari Desember sampai Maret lebih sering hujan dan laut bisa lebih berombak, tetapi bukit-bukit menjadi hijau dan pengunjung lebih sedikit." } },
-  { q: { en: "Is it safe to see Komodo dragons?", id: "Apakah aman melihat komodo?" },
-    a: { en: "Yes. On Komodo Island you always walk with a trained park ranger who keeps the group at a safe distance. Follow the ranger's instructions and stay with the group.",
-         id: "Ya. Di Pulau Komodo Anda selalu berjalan bersama ranger taman nasional yang terlatih dan menjaga rombongan pada jarak aman. Ikuti arahan ranger dan tetap bersama rombongan." } },
-  { q: { en: "What should I bring?", id: "Apa yang perlu saya bawa?" },
-    a: { en: "Swimwear, a towel, reef-safe sunscreen, a hat and sunglasses, comfortable shoes for the hikes on Padar and Komodo, a light jacket for the boat, and some cash for small purchases on the islands.",
-         id: "Pakaian renang, handuk, tabir surya yang ramah terumbu karang, topi dan kacamata hitam, sepatu yang nyaman untuk mendaki di Padar dan Komodo, jaket tipis untuk di kapal, dan uang tunai untuk belanja kecil di pulau." } },
-  { q: { en: "Are the national park fees included?", id: "Apakah biaya masuk taman nasional sudah termasuk?" },
-    a: { en: "This depends on the package. The quote we send you on WhatsApp lists exactly what is and is not included.",
-         id: "Ini tergantung paketnya. Penawaran harga yang kami kirim via WhatsApp menjelaskan dengan jelas apa saja yang termasuk dan tidak termasuk." } },
-  { q: { en: "Do you pick me up from my hotel?", id: "Apakah saya dijemput dari hotel?" },
-    a: { en: "Tell us the name of your hotel when you book. We will confirm the pickup time and place in our reply.",
-         id: "Sebutkan nama hotel Anda saat memesan. Kami akan mengonfirmasi waktu dan tempat penjemputan dalam balasan kami." } },
-  { q: { en: "What happens if the weather is bad?", id: "Bagaimana jika cuaca buruk?" },
-    a: { en: "Safety comes first. If the harbour authority closes the sea or conditions are unsafe, we contact you to move your tour to another day. Our full cancellation terms will be published here soon.",
-         id: "Keselamatan adalah yang utama. Jika syahbandar menutup pelayaran atau kondisi tidak aman, kami akan menghubungi Anda untuk memindahkan tur ke hari lain. Ketentuan pembatalan lengkap akan segera kami umumkan di sini." } }
-];
-
 // Photos: put files in images/ with these names and they appear automatically.
 // Destinations: images/komodo.jpg, padar.jpg, pink.jpg, kelor.jpg, manjarite.jpg, kanawa.jpg, manta.jpg, taka.jpg
 // Gallery: images/gallery-1.jpg up to images/gallery-9.jpg
@@ -659,15 +612,6 @@ function renderDests() {
         <div class="tags">${d.tags.map(g => `<span class="tag">${lang === "id" ? TAG_ID[g] : g}</span>`).join("")}</div>
       </div>
     </article>`).join("");
-}
-
-function renderFaq() {
-  const open = [...document.querySelectorAll("#faq-list details")].map(d => d.open);
-  $("#faq-list").innerHTML = FAQ.map((f, i) => `
-    <details${(open.length ? open[i] : i === 0) ? " open" : ""}>
-      <summary>${f.q[lang]}</summary>
-      <p>${f.a[lang]}</p>
-    </details>`).join("");
 }
 
 function renderGallery() {
@@ -736,7 +680,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  renderTours(); renderDests(); renderFaq(); renderSelect(); updateMessage();
+  renderTours(); renderDests(); renderSelect(); updateMessage();
   ["name", "date", "guests"].forEach(id => { if (!$("#e-" + id).hidden) validate(); });
 }
 
