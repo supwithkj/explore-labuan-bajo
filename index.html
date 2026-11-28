@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boat tours to Komodo National Park from Labuan Bajo, Flores: Padar, Pink Beach, Komodo Island and Manta Point. Book on WhatsApp.">
 <title>Explore Labuan Bajo</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F3E4C6">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -30,14 +30,15 @@
   --reef: #14B8A6;
   --sun: #FFC83D;
   --sun-deep: #F5A524;
-  --sun-soft: #FFF4CC;
+  --sun-soft: #E9CF97;
+  --gold: #C49A55;
   --on-sun: #2E2200;
-  --bg: #FFFFFF;
-  --bg-alt: #FFFAEB;
+  --bg: #F3E4C6;
+  --bg-alt: #E8D2A6;
   --fg: #0B2535;
-  --muted: #47657A;
-  --line: #DCEAF2;
-  --card: #FFFFFF;
+  --muted: #3E5A6E;
+  --line: #D9BF8C;
+  --card: #FBF3E2;
   --chip: #E0F2FE;
   --chip-fg: #075985;
   --wa: #128C4A;
@@ -51,7 +52,7 @@
 
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: #FFFFFF; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
 p { margin: 0; }
 a { color: inherit; }
@@ -69,7 +70,7 @@ section[id] { scroll-margin-top: 72px; }
 .proto { background: var(--sun-soft); color: var(--fg); font-size: .85rem; text-align: center; padding-block: 8px; }
 
 /* Header */
-header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #FFFFFF; color: var(--deep); border-bottom: 1px solid var(--line); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); color: var(--deep); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 .brand svg { width: 38px; height: 38px; flex: none; }
@@ -85,7 +86,7 @@ nav.links a:hover { opacity: 1; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 1rem var(--font-display); border-radius: 999px; padding: 12px 22px; text-decoration: none; border: 0; cursor: pointer; min-height: 46px; transition: transform .15s ease, filter .15s ease; }
 .btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
 .btn-reef { background: var(--sun); color: var(--on-sun); }
-.btn-ghost { background: #FFFFFF; color: var(--ocean); border: 1px solid #BFE0F2; }
+.btn-ghost { background: var(--card); color: var(--ocean); border: 1px solid var(--line); }
 .btn-wa { background: var(--wa); color: #fff; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .top .btn { padding: 9px 16px; min-height: 40px; font-size: .9rem; }
@@ -93,7 +94,7 @@ nav.links a:hover { opacity: 1; }
 @media (max-width: 480px) { .top .btn { display: none; } .brand small { display: none; } }
 
 /* Hero */
-.hero { position: relative; color: var(--deep); background: linear-gradient(180deg, #BDE8FF 0%, #E3F5FF 50%, #FFF4D1 100%); overflow: hidden; }
+.hero { position: relative; color: var(--deep); background: linear-gradient(180deg, #BDE8FF 0%, #E3F5FF 50%, #F3E4C6 100%); overflow: hidden; }
 .sun { position: absolute; z-index: 1; right: max(6%, 24px); top: 48px; width: clamp(110px, 18vw, 220px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #FFE27A 0%, #FFC83D 60%, rgba(255,200,61,0) 72%); }
 @media (max-width: 600px) { .sun { top: -24px; right: -12px; width: 100px; } }
 .hero .wrap { position: relative; z-index: 2; padding-block: 72px 200px; display: grid; gap: 22px; max-width: 1120px; }
@@ -162,11 +163,11 @@ form.card { background: var(--card); border: 1px solid var(--line); border-radiu
 @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
 .field { display: grid; gap: 6px; min-width: 0; }
 label { font-weight: 600; font-size: .9rem; }
-input, select, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 46px; width: 100%; }
+input, select, textarea { font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 46px; width: 100%; }
 textarea { min-height: 84px; resize: vertical; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--reef); outline-offset: 0; border-color: var(--reef); }
 .err { color: #B93809; font-size: .82rem; min-height: 0; }
-.preview { background: var(--bg-alt); border: 1px dashed var(--line); border-radius: 10px; padding: 14px; font-size: .9rem; white-space: pre-wrap; word-break: break-word; color: var(--fg); }
+.preview { background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 14px; font-size: .9rem; white-space: pre-wrap; word-break: break-word; color: var(--fg); }
 .preview-label { font: 600 .75rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .book-side { display: grid; gap: 18px; }
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: s; }
@@ -176,7 +177,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--reef); outl
 /* Mobile menu */
 .menu-btn { display: none; place-items: center; width: 44px; height: 44px; background: none; color: var(--deep); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
 .menu-btn svg { width: 22px; height: 22px; }
-.mnav { background: #FFFFFF; border-top: 1px solid var(--line); }
+.mnav { background: var(--bg); border-top: 1px solid var(--line); }
 .mnav .wrap { display: grid; padding-block: 4px 14px; }
 .mnav a { color: var(--deep); text-decoration: none; padding: 13px 0; font: 600 1.05rem var(--font-display); border-bottom: 1px solid var(--line); }
 .mnav a:last-child { border-bottom: 0; }
