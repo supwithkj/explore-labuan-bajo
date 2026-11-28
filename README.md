@@ -20,7 +20,7 @@ Tip: landscape photos, about 1600 px wide and under 400 KB each. Only use photos
 
 ## Photos on the site now
 `hero.jpg`, `komodo.jpg`, `padar.jpg`, `pink.jpg` and `gallery-1.jpg` to `gallery-6.jpg` are the owner's own photos.
-`hero.jpg` and `padar.jpg` come from a 1536 px version; the others were cropped from phone screenshots (about 900 px). Upload the original files straight to this folder on GitHub for the sharpest result (photos sent through a chat get shrunk).
+`hero.jpg` is the 1536 px Padar photo enlarged with an AI upscaler (EDSR) and sharpened, 2400 px wide; `padar.jpg` comes from the same photo; the others were cropped from phone screenshots (about 900 px). Upload the original files straight to this folder on GitHub for the sharpest result (photos sent through a chat get shrunk).
 Kelor, Manjarite, Kanawa, Manta Point and Taka Makassar still need a photo.
 
 ## Still to add or confirm
