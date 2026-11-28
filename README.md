@@ -2,11 +2,27 @@
 
 Website for Explore Labuan Bajo: boat tours to Komodo National Park from Labuan Bajo, Flores (English and Bahasa Indonesia).
 
-- `index.html`: the whole site (text, design and the WhatsApp booking form)
-- `images/`: photos for the site go here
+Live site (once GitHub Pages is on): https://supwithkj.github.io/explore-labuan-bajo/
 
-## Still to add
-- Business WhatsApp number (set `WA_NUMBER` in `index.html`, digits only, e.g. `6281234567890`)
+## Files
+- `index.html`: the whole site (text, design, FAQ and the WhatsApp booking form)
+- `images/`: photos, icons and the link-preview image
+
+## Adding photos
+Put the photos in `images/` with these exact names (JPG). They show up automatically; no code change needed.
+
+| File | Where it appears |
+|---|---|
+| `komodo.jpg`, `padar.jpg`, `pink.jpg`, `kelor.jpg`, `manjarite.jpg`, `kanawa.jpg`, `manta.jpg`, `taka.jpg` | Destination cards |
+| `gallery-1.jpg` … `gallery-9.jpg` | Gallery (hidden until the first photo is added) |
+
+Tip: landscape photos, about 1600 px wide and under 400 KB each. Only use photos you own or have permission to use.
+
+## Still to add or confirm
+- Business WhatsApp number: set `WA_NUMBER` in `index.html` (digits only, with country code, e.g. `6281234567890`)
 - Email and social media links
-- Photos for each destination and tour (only photos you own or are allowed to use)
 - Final itineraries, prices and what each tour includes
+- FAQ answers are drafts: check pickup, park fees and the weather/cancellation answer
+- Claims to confirm: "We live here", "Small groups", English-speaking guides, sunrise at Padar on the one-day tour
+- Cancellation terms
+- Indonesian text: have a native speaker read it

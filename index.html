@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Boat tours to Komodo National Park from Labuan Bajo, Flores: Padar, Pink Beach, Komodo Island and Manta Point. Book on WhatsApp.">
 <title>Explore Labuan Bajo</title>
+<meta name="theme-color" content="#062C43">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Explore Labuan Bajo">
+<meta property="og:title" content="Explore Labuan Bajo: Komodo boat tours">
+<meta property="og:description" content="Day trips and overnight boat tours to Padar, Pink Beach, Komodo Island and Manta Point. Book on WhatsApp.">
+<meta property="og:url" content="https://supwithkj.github.io/explore-labuan-bajo/">
+<meta property="og:image" content="https://supwithkj.github.io/explore-labuan-bajo/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap">
@@ -59,6 +71,7 @@ a { color: inherit; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 .eyebrow { font-family: var(--font-display); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ocean); }
 .section { padding-block: 72px; }
+section[id] { scroll-margin-top: 72px; }
 .section.alt { background: var(--bg-alt); }
 .section-head { display: grid; gap: 10px; max-width: 640px; margin-bottom: 36px; }
 .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; }
@@ -89,7 +102,7 @@ nav.links a:hover { opacity: 1; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .top .btn { padding: 9px 16px; min-height: 40px; font-size: .9rem; }
 @media (max-width: 860px) { nav.links { display: none; } }
-@media (max-width: 480px) { .top .btn span { display: none; } .brand small { display: none; } }
+@media (max-width: 480px) { .top .btn { display: none; } .brand small { display: none; } }
 
 /* Hero */
 .hero { position: relative; color: #fff; background: linear-gradient(180deg, #062C43 0%, #0567A3 55%, #14B8A6 100%); overflow: hidden; }
@@ -172,6 +185,49 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--reef); outl
 .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
 .steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--chip); color: var(--chip-fg); font: 700 .95rem var(--font-display); display: grid; place-items: center; }
 
+/* Mobile menu */
+.menu-btn { display: none; place-items: center; width: 44px; height: 44px; background: none; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; cursor: pointer; }
+.menu-btn svg { width: 22px; height: 22px; }
+.mnav { background: var(--deep); border-top: 1px solid rgba(255,255,255,.12); }
+.mnav .wrap { display: grid; padding-block: 4px 14px; }
+.mnav a { color: #fff; text-decoration: none; padding: 13px 0; font: 600 1.05rem var(--font-display); border-bottom: 1px solid rgba(255,255,255,.08); }
+.mnav a:last-child { border-bottom: 0; }
+@media (max-width: 860px) { .menu-btn { display: grid; } }
+@media (min-width: 861px) { .mnav { display: none !important; } }
+
+/* Floating WhatsApp button */
+.fab { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 25; width: 58px; height: 58px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px -6px rgba(0,0,0,.45); transition: transform .15s ease, opacity .2s ease; }
+.fab:hover { transform: scale(1.06); }
+.fab svg { width: 30px; height: 30px; }
+.fab.away { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .fab { transition: none; } }
+
+/* Photos */
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph.has-photo span { display: none; }
+.gallery-wrap { margin-top: 44px; display: grid; gap: 16px; }
+.gallery-wrap h3 { font-size: 1.4rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gallery img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; }
+
+/* Getting here */
+.travel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 860px) { .travel { grid-template-columns: 1fr; } }
+.travel > div { display: grid; gap: 6px; align-content: start; border-top: 3px solid var(--reef); padding-top: 14px; }
+.travel b { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; color: var(--ocean); line-height: 1.1; }
+.travel h3 { font-size: 1.1rem; }
+.travel p { color: var(--muted); font-size: .95rem; }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 820px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; padding: 14px 0; font: 600 1.05rem var(--font-display); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; color: var(--ocean); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding-bottom: 16px; color: var(--muted); max-width: 68ch; }
+
 /* Footer */
 footer { background: var(--deep); color: #CFE6F0; }
 footer .wrap { padding-block: 44px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
@@ -202,6 +258,7 @@ footer .soon { opacity: .65; font-style: italic; }
     <nav class="links" aria-label="Main">
       <a href="#tours" data-i18n="navTours">Tours</a>
       <a href="#destinations" data-i18n="navDest">Destinations</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
       <a href="#book" data-i18n="navBook">Book</a>
     </nav>
     <div class="right">
@@ -210,22 +267,31 @@ footer .soon { opacity: .65; font-style: italic; }
         <button type="button" id="lang-id" data-lang="id" aria-pressed="false">ID</button>
       </div>
       <a class="btn btn-reef" href="#book"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.3Z"/></svg><span data-i18n="navCta">Book on WhatsApp</span></a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
+    <div class="wrap">
+      <a href="#tours" data-i18n="navTours">Tours</a>
+      <a href="#destinations" data-i18n="navDest">Destinations</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="#book" data-i18n="navBook">Book</a>
+    </div>
+  </nav>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow" style="color:#8FF0E0" data-i18n="heroEyebrow">Labuan Bajo · Komodo National Park</p>
-      <h1 data-i18n-html="heroTitle">Sail the islands of <em>Komodo</em></h1>
-      <p class="lead" data-i18n="heroLead">Day trips and overnight boat tours from Labuan Bajo to Padar, Pink Beach, Komodo Island and the manta rays. Small groups, local guides and easy booking on WhatsApp.</p>
+      <h1 data-i18n-html="heroTitle">Explore the islands of <em>Komodo</em></h1>
+      <p class="lead" data-i18n="heroLead">Day trips and overnight boat tours from Labuan Bajo to Padar, Pink Beach, Komodo Island and Manta Point. Small groups, local guides and easy booking on WhatsApp.</p>
       <div class="ctas">
         <a class="btn btn-reef" href="#tours" data-i18n="heroCta1">See the tours</a>
         <a class="btn btn-ghost" href="#book" data-i18n="heroCta2">Ask about your dates</a>
       </div>
       <div class="facts">
-        <span data-i18n="fact1">UNESCO World Heritage park</span>
+        <span data-i18n="fact1">UNESCO World Heritage Site</span>
         <span data-i18n="fact2">Home of the Komodo dragon</span>
         <span data-i18n="fact3">English &amp; Bahasa Indonesia</span>
       </div>
@@ -259,6 +325,10 @@ footer .soon { opacity: .65; font-style: italic; }
         <p data-i18n="destLead">Most of these places are inside Komodo National Park, a short boat ride west of Labuan Bajo.</p>
       </div>
       <div class="dests" id="dest-list"></div>
+      <div class="gallery-wrap" id="gallery-wrap" hidden>
+        <h3 data-i18n="galleryTitle">Gallery</h3>
+        <div class="gallery" id="gallery"></div>
+      </div>
     </div>
   </section>
 
@@ -270,10 +340,35 @@ footer .soon { opacity: .65; font-style: italic; }
       </div>
       <div class="why">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3 data-i18n="why1t">Based in Labuan Bajo</h3><p data-i18n="why1">We live here and plan each route around the best time to visit every stop.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><h3 data-i18n="why2t">Small groups</h3><p data-i18n="why2">More time at each island and room on deck for everyone.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg><h3 data-i18n="why2t">Small groups</h3><p data-i18n="why2">More time on each island and room on deck for everyone.</p></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3 data-i18n="why3t">Flexible dates</h3><p data-i18n="why3">Tell us when you are in Flores and we will suggest the best tour for your days.</p></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.3 7.9L3 21l1.1-4.5A9 9 0 1 1 21 12Z"/></svg><h3 data-i18n="why4t">Book on WhatsApp</h3><p data-i18n="why4">No account and no payment form. Send your details and we reply with a quote.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="getting-here">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="travelEyebrow">Getting here</p>
+        <h2 data-i18n="travelTitle">How to get to Labuan Bajo</h2>
+        <p data-i18n="travelLead">Labuan Bajo is a harbour town on the west coast of Flores and the gateway to Komodo National Park.</p>
+      </div>
+      <div class="travel">
+        <div><b>LBJ</b><h3 data-i18n="tr1t">Komodo Airport</h3><p data-i18n="tr1">The airport is a few minutes by car from the harbour and the hotels in town.</p></div>
+        <div><b>± 1 h</b><h3 data-i18n="tr2t">From Bali</h3><p data-i18n="tr2">Direct flights from Denpasar (DPS) leave every day and take a little over an hour.</p></div>
+        <div><b>± 2 h</b><h3 data-i18n="tr3t">From Jakarta</h3><p data-i18n="tr3">Direct flights from Jakarta (CGK) take about two hours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="faqEyebrow">Good to know</p>
+        <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+      </div>
+      <div class="faq" id="faq-list"></div>
     </div>
   </section>
 
@@ -314,7 +409,7 @@ footer .soon { opacity: .65; font-style: italic; }
           <select id="f-tour" name="tour"></select>
         </div>
         <div class="field">
-          <label for="f-msg" data-i18n="fMsg">Questions or wishes (optional)</label>
+          <label for="f-msg" data-i18n="fMsg">Questions or special requests (optional)</label>
           <textarea id="f-msg" name="msg"></textarea>
         </div>
         <div class="field">
@@ -322,7 +417,7 @@ footer .soon { opacity: .65; font-style: italic; }
           <div class="preview" id="preview" aria-live="polite"></div>
         </div>
         <a class="btn btn-wa" id="wa-btn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.3Z"/></svg><span data-i18n="fSend">Send on WhatsApp</span></a>
-        <p class="note" style="margin:0" id="wa-note" data-i18n="fNoNumber">Demo: the business WhatsApp number is not added yet, so WhatsApp will ask you to pick a contact.</p>
+        <p class="note" style="margin:0" id="wa-note" data-i18n="fNoNumber">Demo: the business WhatsApp number has not been added yet, so WhatsApp will ask you to pick a contact.</p>
       </form>
     </div>
   </section>
@@ -352,6 +447,8 @@ footer .soon { opacity: .65; font-style: italic; }
   <div class="wrap copy">© 2026 Explore Labuan Bajo</div>
 </footer>
 
+<a class="fab" id="fab" href="#book" aria-label="Book on WhatsApp" data-i18n-aria="navCta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.3Z"/></svg></a>
+
 <script>
 // Fill in the business WhatsApp number later, digits only with country code, e.g. "6281234567890".
 const WA_NUMBER = "";
@@ -361,10 +458,10 @@ const T = {
     proto: "Prototype: tour routes and prices are examples and still being finalised.",
     navTours: "Tours", navDest: "Destinations", navBook: "Book", navCta: "Book on WhatsApp",
     heroEyebrow: "Labuan Bajo · Komodo National Park",
-    heroTitle: "Sail the islands of <em>Komodo</em>",
-    heroLead: "Day trips and overnight boat tours from Labuan Bajo to Padar, Pink Beach, Komodo Island and the manta rays. Small groups, local guides and easy booking on WhatsApp.",
+    heroTitle: "Explore the islands of <em>Komodo</em>",
+    heroLead: "Day trips and overnight boat tours from Labuan Bajo to Padar, Pink Beach, Komodo Island and Manta Point. Small groups, local guides and easy booking on WhatsApp.",
     heroCta1: "See the tours", heroCta2: "Ask about your dates",
-    fact1: "UNESCO World Heritage park", fact2: "Home of the Komodo dragon", fact3: "English & Bahasa Indonesia",
+    fact1: "UNESCO World Heritage Site", fact2: "Home of the Komodo dragon", fact3: "English & Bahasa Indonesia",
     toursEyebrow: "Tour packages", toursTitle: "Choose how long you want at sea",
     toursLead: "Every tour starts and ends at the harbour in Labuan Bajo. The routes below are examples; the final route depends on weather, tides and park rules.",
     toursNote: "Prices, inclusions and boat type will be added soon. Message us for a quote.",
@@ -372,19 +469,26 @@ const T = {
     destLead: "Most of these places are inside Komodo National Park, a short boat ride west of Labuan Bajo.",
     whyEyebrow: "Why travel with us", whyTitle: "A local team that knows these waters",
     why1t: "Based in Labuan Bajo", why1: "We live here and plan each route around the best time to visit every stop.",
-    why2t: "Small groups", why2: "More time at each island and room on deck for everyone.",
+    why2t: "Small groups", why2: "More time on each island and room on deck for everyone.",
     why3t: "Flexible dates", why3: "Tell us when you are in Flores and we will suggest the best tour for your days.",
     why4t: "Book on WhatsApp", why4: "No account and no payment form. Send your details and we reply with a quote.",
     bookEyebrow: "Booking", bookTitle: "Send your trip details on WhatsApp",
     bookLead: "Fill in the form and tap the button. WhatsApp opens with your message ready to send.",
     step1: "Choose a tour and your travel date.", step2: "Tap \"Send on WhatsApp\" and send the message.", step3: "We reply with availability, price and pickup details.",
     fName: "Your name", fDate: "Travel date", fGuests: "Number of guests", fTour: "Tour package",
-    fMsg: "Questions or wishes (optional)", fPreview: "Your message", fSend: "Send on WhatsApp",
-    fNoNumber: "Demo: the business WhatsApp number is not added yet, so WhatsApp will ask you to pick a contact.",
+    fMsg: "Questions or special requests (optional)", fPreview: "Your message", fSend: "Send on WhatsApp",
+    fNoNumber: "Demo: the business WhatsApp number has not been added yet, so WhatsApp will ask you to pick a contact.",
     errName: "Enter your name so we know who to reply to.", errDate: "Pick the date you want to travel.", errGuests: "Enter at least 1 guest.",
     footAbout: "Boat tours to Komodo National Park from Labuan Bajo, Flores, Indonesia.",
     footContact: "Contact", footSocial: "Follow us", soon: "coming soon",
-    day: "Day", price: "Price", onRequest: "On request", popular: "Most popular", choose: "Book this tour",
+    navFaq: "FAQ", galleryTitle: "Gallery",
+    travelEyebrow: "Getting here", travelTitle: "How to get to Labuan Bajo",
+    travelLead: "Labuan Bajo is a harbour town on the west coast of Flores and the gateway to Komodo National Park.",
+    tr1t: "Komodo Airport", tr1: "The airport is a few minutes by car from the harbour and the hotels in town.",
+    tr2t: "From Bali", tr2: "Direct flights from Denpasar (DPS) leave every day and take a little over an hour.",
+    tr3t: "From Jakarta", tr3: "Direct flights from Jakarta (CGK) take about two hours.",
+    faqEyebrow: "Good to know", faqTitle: "Frequently asked questions",
+    day: "Day", price: "Price", onRequest: "On request", popular: "Our pick", choose: "Book this tour",
     photo: "Photo coming soon",
     msgHello: "Hello Explore Labuan Bajo, I would like to book a tour.",
     msgName: "Name", msgTour: "Tour", msgDate: "Travel date", msgGuests: "Guests", msgNote: "Note", notChosen: "(not chosen yet)"
@@ -394,7 +498,7 @@ const T = {
     navTours: "Tur", navDest: "Destinasi", navBook: "Pesan", navCta: "Pesan via WhatsApp",
     heroEyebrow: "Labuan Bajo · Taman Nasional Komodo",
     heroTitle: "Jelajahi pulau-pulau <em>Komodo</em>",
-    heroLead: "Tur harian dan tur kapal menginap dari Labuan Bajo ke Padar, Pink Beach, Pulau Komodo, dan pari manta. Grup kecil, pemandu lokal, dan pemesanan mudah lewat WhatsApp.",
+    heroLead: "Tur harian dan tur kapal menginap dari Labuan Bajo ke Padar, Pink Beach, Pulau Komodo, dan Manta Point. Grup kecil, pemandu lokal, dan pemesanan mudah lewat WhatsApp.",
     heroCta1: "Lihat paket tur", heroCta2: "Tanya tanggal Anda",
     fact1: "Situs Warisan Dunia UNESCO", fact2: "Habitat asli komodo", fact3: "Bahasa Inggris & Indonesia",
     toursEyebrow: "Paket tur", toursTitle: "Pilih berapa lama Anda ingin berlayar",
@@ -416,7 +520,14 @@ const T = {
     errName: "Isi nama Anda agar kami tahu siapa yang perlu dibalas.", errDate: "Pilih tanggal perjalanan Anda.", errGuests: "Isi minimal 1 tamu.",
     footAbout: "Tur kapal ke Taman Nasional Komodo dari Labuan Bajo, Flores, Indonesia.",
     footContact: "Kontak", footSocial: "Ikuti kami", soon: "segera hadir",
-    day: "Hari", price: "Harga", onRequest: "Hubungi kami", popular: "Paling diminati", choose: "Pesan tur ini",
+    navFaq: "FAQ", galleryTitle: "Galeri",
+    travelEyebrow: "Cara ke sini", travelTitle: "Cara menuju Labuan Bajo",
+    travelLead: "Labuan Bajo adalah kota pelabuhan di pantai barat Flores dan pintu masuk ke Taman Nasional Komodo.",
+    tr1t: "Bandara Komodo", tr1: "Bandara hanya beberapa menit naik mobil dari pelabuhan dan hotel-hotel di kota.",
+    tr2t: "Dari Bali", tr2: "Penerbangan langsung dari Denpasar (DPS) tersedia setiap hari dan memakan waktu sedikit lebih dari satu jam.",
+    tr3t: "Dari Jakarta", tr3: "Penerbangan langsung dari Jakarta (CGK) memakan waktu sekitar dua jam.",
+    faqEyebrow: "Info penting", faqTitle: "Pertanyaan yang sering diajukan",
+    day: "Hari", price: "Harga", onRequest: "Hubungi kami", popular: "Pilihan kami", choose: "Pesan tur ini",
     photo: "Foto segera hadir",
     msgHello: "Halo Explore Labuan Bajo, saya ingin memesan tur.",
     msgName: "Nama", msgTour: "Paket", msgDate: "Tanggal", msgGuests: "Jumlah tamu", msgNote: "Catatan", notChosen: "(belum dipilih)"
@@ -432,7 +543,7 @@ const STOPS = {
   taka: { en: "Taka Makassar sandbar", id: "Gosong pasir Taka Makassar" },
   kanawa: { en: "Kanawa Island", id: "Pulau Kanawa" },
   kelor: { en: "Kelor Island hike", id: "Mendaki Pulau Kelor" },
-  manjarite: { en: "Manjarite snorkeling", id: "Snorkeling di Manjarite" },
+  manjarite: { en: "Manjarite snorkelling", id: "Snorkeling di Manjarite" },
   kalong: { en: "Kalong Island: flying foxes at sunset", id: "Pulau Kalong: kelelawar saat matahari terbenam" },
   night: { en: "Night on the boat", id: "Menginap di kapal" },
   back: { en: "Return to Labuan Bajo", id: "Kembali ke Labuan Bajo" }
@@ -460,29 +571,59 @@ const DESTS = [
   { k: "padar", name: "Padar Island", hue: ["#3E6B48", "#C9A86A"], tags: ["Trekking", "Sunrise"],
     en: "A short, steep hike to the famous viewpoint over three curved bays. Best at sunrise, before the heat.",
     id: "Pendakian singkat yang menanjak ke titik pandang terkenal dengan tiga teluk melengkung. Paling indah saat matahari terbit." },
-  { k: "pink", name: "Pink Beach", hue: ["#E58FA6", "#5FD0D5"], tags: ["Beach", "Snorkeling"],
-    en: "Soft pink sand coloured by tiny pieces of red coral, and clear water for snorkeling right off the beach.",
-    id: "Pasir merah muda dari serpihan karang merah, dengan air jernih untuk snorkeling langsung dari pantai." },
-  { k: "kelor", name: "Kelor Island", hue: ["#2F7D6B", "#7FD8C9"], tags: ["Trekking", "Snorkeling"],
-    en: "A small island close to Labuan Bajo. Climb the hill for a wide view, then cool off on the reef.",
+  { k: "pink", name: "Pink Beach", hue: ["#E58FA6", "#5FD0D5"], tags: ["Beach", "Snorkelling"],
+    en: "Soft pink sand coloured by tiny red sea organisms and coral, and clear water for snorkelling right off the beach.",
+    id: "Pasir merah muda yang berasal dari organisme laut kecil berwarna merah dan serpihan karang, dengan air jernih untuk snorkeling langsung dari pantai." },
+  { k: "kelor", name: "Kelor Island", hue: ["#2F7D6B", "#7FD8C9"], tags: ["Trekking", "Snorkelling"],
+    en: "A small island close to Labuan Bajo. Climb the hill for a wide view, then cool off with a swim over the reef.",
     id: "Pulau kecil dekat Labuan Bajo. Naiki bukitnya untuk pemandangan luas, lalu segarkan diri di terumbu karang." },
-  { k: "manjarite", name: "Manjarite Island", hue: ["#0A6E8A", "#2DD4BF"], tags: ["Snorkeling"],
-    en: "Calm water and shallow coral gardens full of reef fish. A favourite first snorkeling stop.",
+  { k: "manjarite", name: "Manjarite Island", hue: ["#0A6E8A", "#2DD4BF"], tags: ["Snorkelling"],
+    en: "Calm water and shallow coral gardens full of reef fish. A favourite first snorkelling stop.",
     id: "Air tenang dan taman karang dangkal penuh ikan karang. Tempat snorkeling favorit." },
-  { k: "kanawa", name: "Kanawa Island", hue: ["#0E86B8", "#A8EDE3"], tags: ["Beach", "Snorkeling"],
+  { k: "kanawa", name: "Kanawa Island", hue: ["#0E86B8", "#A8EDE3"], tags: ["Beach", "Snorkelling"],
     en: "White sand, turquoise water and a long wooden jetty. A relaxed island for swimming.",
     id: "Pasir putih, air biru toska, dan dermaga kayu yang panjang. Pulau santai untuk berenang." },
-  { k: "manta", name: "Manta Point", hue: ["#03314F", "#0E7FB8"], tags: ["Wildlife", "Snorkeling"],
+  { k: "manta", name: "Manta Point", hue: ["#03314F", "#0E7FB8"], tags: ["Wildlife", "Snorkelling"],
     en: "Snorkel above manta rays as they glide over the reef. Sightings depend on season and currents.",
     id: "Snorkeling di atas pari manta yang meluncur di atas terumbu. Kemunculannya tergantung musim dan arus." },
   { k: "taka", name: "Taka Makassar", hue: ["#3BB5C9", "#F3E3B8"], tags: ["Beach", "Photo spot"],
     en: "A curved sandbar in the middle of the sea that appears at low tide. Clear water all around.",
     id: "Gosong pasir melengkung di tengah laut yang muncul saat air surut. Air jernih di sekelilingnya." }
 ];
-const TAG_ID = { Wildlife: "Satwa", Trekking: "Trekking", Sunrise: "Matahari terbit", Beach: "Pantai", Snorkeling: "Snorkeling", "Photo spot": "Spot foto" };
+// Draft answers: the owner still has to confirm these.
+const FAQ = [
+  { q: { en: "When is the best time to visit Komodo?", id: "Kapan waktu terbaik mengunjungi Komodo?" },
+    a: { en: "You can visit all year. The dry season, roughly April to November, usually brings calm seas and clear skies. From December to March it rains more and the sea can be rougher, but the hills turn green and there are fewer visitors.",
+         id: "Anda bisa berkunjung sepanjang tahun. Musim kemarau, kira-kira April sampai November, biasanya membawa laut yang tenang dan langit cerah. Dari Desember sampai Maret lebih sering hujan dan laut bisa lebih berombak, tetapi bukit-bukit menjadi hijau dan pengunjung lebih sedikit." } },
+  { q: { en: "Is it safe to see Komodo dragons?", id: "Apakah aman melihat komodo?" },
+    a: { en: "Yes. On Komodo Island you always walk with a trained park ranger who keeps the group at a safe distance. Follow the ranger's instructions and stay with the group.",
+         id: "Ya. Di Pulau Komodo Anda selalu berjalan bersama ranger taman nasional yang terlatih dan menjaga rombongan pada jarak aman. Ikuti arahan ranger dan tetap bersama rombongan." } },
+  { q: { en: "What should I bring?", id: "Apa yang perlu saya bawa?" },
+    a: { en: "Swimwear, a towel, reef-safe sunscreen, a hat and sunglasses, comfortable shoes for the hikes on Padar and Komodo, a light jacket for the boat, and some cash for small purchases on the islands.",
+         id: "Pakaian renang, handuk, tabir surya yang ramah terumbu karang, topi dan kacamata hitam, sepatu yang nyaman untuk mendaki di Padar dan Komodo, jaket tipis untuk di kapal, dan uang tunai untuk belanja kecil di pulau." } },
+  { q: { en: "Are the national park fees included?", id: "Apakah biaya masuk taman nasional sudah termasuk?" },
+    a: { en: "This depends on the package. The quote we send you on WhatsApp lists exactly what is and is not included.",
+         id: "Ini tergantung paketnya. Penawaran harga yang kami kirim via WhatsApp menjelaskan dengan jelas apa saja yang termasuk dan tidak termasuk." } },
+  { q: { en: "Do you pick me up from my hotel?", id: "Apakah saya dijemput dari hotel?" },
+    a: { en: "Tell us the name of your hotel when you book. We will confirm the pickup time and place in our reply.",
+         id: "Sebutkan nama hotel Anda saat memesan. Kami akan mengonfirmasi waktu dan tempat penjemputan dalam balasan kami." } },
+  { q: { en: "What happens if the weather is bad?", id: "Bagaimana jika cuaca buruk?" },
+    a: { en: "Safety comes first. If the harbour authority closes the sea or conditions are unsafe, we contact you to move your tour to another day. Our full cancellation terms will be published here soon.",
+         id: "Keselamatan adalah yang utama. Jika syahbandar menutup pelayaran atau kondisi tidak aman, kami akan menghubungi Anda untuk memindahkan tur ke hari lain. Ketentuan pembatalan lengkap akan segera kami umumkan di sini." } }
+];
+
+// Photos: put files in images/ with these names and they appear automatically.
+// Destinations: images/komodo.jpg, padar.jpg, pink.jpg, kelor.jpg, manjarite.jpg, kanawa.jpg, manta.jpg, taka.jpg
+// Gallery: images/gallery-1.jpg up to images/gallery-9.jpg
+const GALLERY_MAX = 9;
+
+const TAG_ID = { Wildlife: "Satwa", Trekking: "Trekking", Sunrise: "Matahari terbit", Beach: "Pantai", Snorkelling: "Snorkeling", "Photo spot": "Spot foto" };
 
 let lang = "en";
-try { const s = localStorage.getItem("elb-lang"); if (s === "en" || s === "id") lang = s; } catch (e) {}
+let saved = null;
+try { saved = localStorage.getItem("elb-lang"); } catch (e) {}
+if (saved === "en" || saved === "id") lang = saved;
+else if ((navigator.language || "").toLowerCase().startsWith("id")) lang = "id";
 
 const $ = (s) => document.querySelector(s);
 const t = (k) => T[lang][k] ?? k;
@@ -520,6 +661,7 @@ function renderDests() {
           <path d="M0 190 L90 ${130 - (i % 3) * 15} L170 170 L250 ${110 + (i % 2) * 25} L400 185 V300 H0 Z" fill="#000" opacity=".16"/>
           <path d="M0 230 Q100 215 200 230 T400 230 V300 H0 Z" fill="#fff" opacity=".22"/>
         </svg>
+        <img src="images/${d.k}.jpg" alt="${d.name}" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
         <span>${t("photo")}</span>
       </div>
       <div class="dest-body">
@@ -528,6 +670,27 @@ function renderDests() {
         <div class="tags">${d.tags.map(g => `<span class="tag">${lang === "id" ? TAG_ID[g] : g}</span>`).join("")}</div>
       </div>
     </article>`).join("");
+}
+
+function renderFaq() {
+  const open = [...document.querySelectorAll("#faq-list details")].map(d => d.open);
+  $("#faq-list").innerHTML = FAQ.map((f, i) => `
+    <details${(open.length ? open[i] : i === 0) ? " open" : ""}>
+      <summary>${f.q[lang]}</summary>
+      <p>${f.a[lang]}</p>
+    </details>`).join("");
+}
+
+function renderGallery() {
+  const g = $("#gallery");
+  for (let i = 1; i <= GALLERY_MAX; i++) {
+    const img = new Image();
+    img.alt = "Labuan Bajo"; img.loading = "lazy";
+    img.onload = () => { $("#gallery-wrap").hidden = false; };
+    img.onerror = () => img.remove();
+    img.src = `images/gallery-${i}.jpg`;
+    g.appendChild(img);
+  }
 }
 
 function renderSelect() {
@@ -582,8 +745,9 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  renderTours(); renderDests(); renderSelect(); updateMessage();
+  renderTours(); renderDests(); renderFaq(); renderSelect(); updateMessage();
   ["name", "date", "guests"].forEach(id => { if (!$("#e-" + id).hidden) validate(); });
 }
 
@@ -605,6 +769,23 @@ $("#wa-btn").addEventListener("click", (e) => { if (!validate()) { e.preventDefa
 // Example date two weeks ahead, so the form opens filled in.
 (() => { const d = new Date(); d.setDate(d.getDate() + 14); $("#f-date").value = d.toISOString().slice(0, 10); $("#f-date").min = new Date().toISOString().slice(0, 10); })();
 
+// Mobile menu
+const menuBtn = $("#menu-btn"), mnav = $("#mnav");
+menuBtn.addEventListener("click", () => {
+  const open = mnav.hidden;
+  mnav.hidden = !open;
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+mnav.addEventListener("click", (e) => {
+  if (e.target.closest("a")) { mnav.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); }
+});
+
+// Hide the floating button while the booking form is on screen
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([en]) => $("#fab").classList.toggle("away", en.isIntersecting), { threshold: 0.2 }).observe($("#book"));
+}
+
+renderGallery();
 applyLang();
 </script>
 </body>
